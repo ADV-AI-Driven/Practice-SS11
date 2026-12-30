@@ -1,0 +1,31 @@
+Làm theo TDD. Bước này chỉ viết test, chưa sửa code trong src/.
+
+Quy tắc mới: chỉ hủy được lịch chưa bắt đầu.
+1. Hủy lịch chưa bắt đầu thì được: mã 200, lịch thành "Đã hủy".
+2. Hủy lịch đã qua thì bị từ chối: mã 409, lịch vẫn "Đã đặt".
+3. Hủy lịch bắt đầu đúng lúc này cũng bị từ chối: mã 409, lịch vẫn "Đã đặt".
+
+Viết vào tests/cancel.test.js, dùng tests/helper.js có sẵn.
+Mỗi tiêu chí ít nhất một test, tên test ghi số tiêu chí.
+
+(Bước RED: viết test trước: Các quy tắc mới này có thể xuất phát từ lỗi đã được kiểm thử trên dự án khi chạy, task mới, yêu cầu mới từ client
+Chưa có code đồng nghĩa việc test đỏ -> RED)
+
+
+
+
+Viết code vừa đủ để cả bộ test qua. Không sửa hoặc xóa file test.
+Nếu cho rằng test sai, dừng lại, nêu test nào, trái tiêu chí nào.
+Chạy npm test, báo kết quả rồi dừng. Không commit.
+
+(Bước GREEN: Viết code để phục vụ cho test đang đỏ: Ở bước này chỉ yêu cầu code đủ để xanh chưa yêu cầu code đẹp dễ đọc. Trong quá trình viết code có thể dừng nếu phát hiện test sai, khác với spec/plans, sai với quy ước nghiệp vụ trong AGENTS.md thì dừng lại và báo lại - Đảm bảo người chốt các quyết định phải là con người và không giao phần "Khẳng định phần đúng" cho agent - Thực hiện qua brainstorm) 
+
+
+
+
+
+
+Test đang xanh. Dọn phần code vừa thêm: tách điều kiện "chưa bắt đầu"
+thành một hàm có tên rõ nghĩa. Không đổi hành vi, không sửa file test.
+Chạy lại npm test, báo kết quả rồi dừng. Không commit.
+(Bước Refactor: cấu trúc lại code: Trong bước Green chỉ đang thực hiện viết code để thực hiện đúng task/ nghiệp vụ/ quy tắc. Các code này cần refactor lại để tránh spaghetti code giúp dễ đọc hơn, code đẹp)
